@@ -1,148 +1,100 @@
+# Automating Python Projects with Pip, PyPI and Scripting
 
-# Module Lab: Automating Python Projects with Pip, PyPi & Scripting
+A small Python automation project that writes timestamped log files and fetches data from a public API. It shows how to manage dependencies with `pip`, use an external package from PyPI (`requests`), and record the environment in `requirements.txt`.
 
-## Learning Goals
+## Features
 
-- Automate Python tasks using command-line scripts.
-- Use pip to install and manage external packages.
-- Write modular Python scripts with clean entry points.
-- Track dependencies using a requirements.txt file.
-- Generate structured outputs using file I/O techniques.
+- **Log generator** (`lib/generate_log.py`): writes a list of entries to a file named `log_YYYYMMDD.txt`, one entry per line.
+  - Raises a `ValueError` if the input is not a list.
+  - Creates an empty file for an empty list.
+  - Prints a confirmation message with the file name.
+- **API fetcher** (`lib/fetch_data.py`): uses the `requests` package to fetch a sample post from the JSONPlaceholder API and returns the data (or an empty dictionary if the request fails).
+- **Tests** (`testing/`): pytest tests for both scripts. The API test uses a mock, so it needs no internet connection.
 
-## Introduction
+## Project Structure
 
-In this lab, you will build a **Python automation tool** that uses pip-installed packages and scriptable logic to automate a real-world task. Your script will:
-
-- Use pip to install third-party packages (e.g., `requests`).
-- Fetch or process external data.
-- Write structured output to a local file.
-- Track all dependencies in `requirements.txt` for reproducibility.
-
-This lab emphasizes automation, scripting practices, and environment management using the standard Python ecosystem.
-
-## Setup Instructions
-
-### Fork and Clone the Repository
-
-1. Go to the provided GitHub repository link.
-2. Fork the repository to your GitHub account.
-3. Clone the forked repository to your local machine using:
-
-```bash
-git clone <repo-url>
-cd module-lab-pip-pypi-scripting
+```
+.
+├── lib/
+│   ├── __init__.py
+│   ├── generate_log.py
+│   └── fetch_data.py
+├── testing/
+│   ├── __init__.py
+│   ├── test_generate_log.py
+│   └── test_fetch_data.py
+├── requirements.txt
+├── pytest.ini
+├── screenshot.png
+└── README.md
 ```
 
-### Install Python and pip
+## Setup
 
-Ensure Python and pip are installed:
+1. Clone the repository and move into it:
 
-```bash
-python --version
-pip --version
+   ```
+   git clone https://github.com/petermboya/REPO-NAME.git
+   cd REPO-NAME
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the dependencies:
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+## Usage
+
+Run each script from the project root.
+
+Generate a log file:
+
+```
+python lib/generate_log.py
 ```
 
-Optionally, create a virtual environment:
+This creates a file such as `log_20261223.txt` containing:
 
-```bash
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-venv\Scripts\activate   # Windows
+```
+User logged in
+User updated profile
+Report exported
 ```
 
-Install any required dependencies:
+Fetch data from the API:
 
-```bash
-pip install -r requirements.txt
+```
+python lib/fetch_data.py
 ```
 
-## Tasks
+This prints the title of a sample post.
 
-### Task 1: Define the Problem
+## Running the Tests
 
-Your goal is to create a **Python script** that automates a small task:
-
-- Uses one or more pip-installed packages (e.g., `requests`, `pandas`, `rich`)
-- Outputs data to a `.txt` or `.csv` file using File I/O
-- Logs or prints messages to confirm behavior
-- Is executable from the command line
-- Records dependencies in `requirements.txt`
-
----
-
-### Task 2: Determine the Design
-
-You will implement a script with the following design principles:
-
-- Use `pip` to install packages
-- Import modules inside a Python script
-- Wrap logic in `if __name__ == "__main__"` to support reusability
-- Structure output files with filenames that include timestamps
-- Track dependencies using `pip freeze > requirements.txt`
-
----
-
-### Task 3: Develop and Run Your Script
-
-#### Step 1: Create a script called `generate_log.py`
-
-```python
-from datetime import datetime
-
-log_data = ["User logged in", "User updated profile", "Report exported"]
-filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
-
-with open(filename, "w") as file:
-    for entry in log_data:
-        file.write(f"{entry}\n")
-
-print(f"Log written to {filename}")
+```
+pytest
 ```
 
-#### Step 2: Add an API integration using `requests`
+All tests should pass:
 
-```python
-import requests
+![Passing tests](screenshot.png)
 
-def fetch_data():
-    response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
-    if response.status_code == 200:
-        return response.json()
-    return {}
+## Dependencies
 
-if __name__ == "__main__":
-    post = fetch_data()
-    print("Fetched Post Title:", post.get("title", "No title found"))
-```
+- Python 3
+- [requests](https://pypi.org/project/requests/)
+- [pytest](https://pypi.org/project/pytest/)
 
-#### Step 3: Track your dependencies
+The full list of pinned versions is in `requirements.txt`. It was created with `pip freeze > requirements.txt`.
 
-After installing any packages with `pip install ...`, run:
+## Author
 
-```bash
-pip freeze > requirements.txt
-```
-
----
-
-## Best Practices
-
-- Use clear function names (`fetch_data`, `write_log`) for clarity.
-- Always check file write success with print or logging statements.
-- Avoid hardcoding data—use variables and functions where appropriate.
-- Use virtual environments to isolate dependencies.
-- Wrap script logic in `if __name__ == "__main__"` for script reusability.
-
----
-
-## Conclusion
-
-After completing this lab, you will:
-
-✅ Automate tasks with Python scripting  
-✅ Use external packages from PyPi with pip  
-✅ Track project dependencies with `requirements.txt`  
-✅ Generate structured output files from your script  
-✅ Structure projects for portability and collaboration
-
-These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+Peter Mboya ([petermboya](https://github.com/petermboya))
